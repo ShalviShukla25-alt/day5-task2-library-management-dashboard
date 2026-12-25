@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive Library Hub dashboard to manage and filter library books.">
+  <title>Library Hub | Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">L</span> Library<span>Hub</span></a>
+    <nav aria-label="Main navigation"><a class="selected" href="#dashboard">Dashboard</a><a href="#catalogue">Catalogue</a></nav>
+    <span class="admin-chip"><span></span> Admin view</span>
+  </header>
+
+  <main class="page" id="dashboard">
+    <section class="welcome">
+      <div><p class="eyebrow">LIBRARY MANAGEMENT</p><h1>Good morning, <em>Reader.</em></h1><p class="subheading">Here’s what’s happening in your library today.</p></div>
+      <div class="date-chip" id="todayDate">Your library overview</div>
+    </section>
+
+    <section class="stats-grid" aria-label="Library statistics">
+      <article class="stat-card"><div class="stat-top"><span>Total books</span><span class="stat-icon green">▤</span></div><strong id="totalBooks">0</strong><small>In your collection</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Available</span><span class="stat-icon mint">✓</span></div><strong id="availableBooks">0</strong><small>Ready to borrow</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Borrowed</span><span class="stat-icon orange">↗</span></div><strong id="borrowedBooks">0</strong><small>Currently on loan</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Categories</span><span class="stat-icon blue">▦</span></div><strong id="categoryCount">0</strong><small>Different genres</small></article>
+    </section>
+
+    <section class="catalogue" id="catalogue">
+      <div class="section-head"><div><p class="eyebrow">YOUR COLLECTION</p><h2>Book catalogue</h2></div><span class="live-label"><i></i> Live filtering</span></div>
+      <div class="toolbar">
+        <label class="search-box"><span aria-hidden="true">⌕</span><span class="sr-only">Search books</span><input id="searchInput" type="search" placeholder="Search title or author..." maxlength="60"></label>
+        <label class="filter-label" for="categoryFilter">Category</label>
+        <select id="categoryFilter"><option value="all">All categories</option></select>
+        <label class="filter-label" for="statusFilter">Status</label>
+        <select id="statusFilter"><option value="all">All statuses</option><option value="available">Available</option><option value="borrowed">Borrowed</option></select>
+        <button class="reset-btn" id="resetButton" type="button">Reset filters</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>BOOK</th><th>AUTHOR</th><th>CATEGORY</th><th>STATUS</th></tr></thead>
+          <tbody id="bookTableBody"></tbody>
+        </table>
+        <div class="empty-state" id="emptyState" hidden><span>⌕</span><strong>No books match your filters</strong><p>Try changing your search or resetting the filters.</p></div>
+      </div>
+      <div class="table-footer"><span id="resultCount" aria-live="polite">Showing 0 books</span><span>Updated automatically as you filter</span></div>
+    </section>
+    <footer><span>© 2026 Library Hub</span><span>Small steps. Big stories.</span></footer>
+  </main>
+</body>
+</html>
